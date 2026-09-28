@@ -1,0 +1,602 @@
+Sep 27 12:12:33 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43051.[0m
+Sep 27 12:12:33 local-a cloudflared[64678]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:12:33 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:12:33 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:12:33 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43051 and the job result is failed.[0m
+Sep 27 12:12:39 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 1.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:12:39 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43198.[0m
+Sep 27 12:12:39 local-a cloudflared[64704]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:12:39 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:12:39 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:12:39 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43198 and the job result is failed.[0m
+Sep 27 12:12:44 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 2.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:12:44 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43345.[0m
+Sep 27 12:12:44 local-a cloudflared[64726]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:12:44 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:12:44 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:12:44 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43345 and the job result is failed.[0m
+Sep 27 12:12:49 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 3.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:12:49 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43492.[0m
+Sep 27 12:12:49 local-a cloudflared[64735]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:12:49 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:12:49 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:12:49 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43492 and the job result is failed.[0m
+Sep 27 12:12:54 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 4.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:12:54 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43639.[0m
+Sep 27 12:12:54 local-a cloudflared[64766]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:12:54 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:12:54 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:12:54 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43639 and the job result is failed.[0m
+Sep 27 12:13:00 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 5.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:00 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43786.[0m
+Sep 27 12:13:00 local-a cloudflared[64787]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:00 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:00 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:00 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 43786 and the job result is failed.[0m
+Sep 27 12:13:05 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 6.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:05 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44227.[0m
+Sep 27 12:13:05 local-a cloudflared[64882]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:05 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:05 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:05 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44227 and the job result is failed.[0m
+Sep 27 12:13:10 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 7.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:10 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44522.[0m
+Sep 27 12:13:10 local-a cloudflared[65065]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:10 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:10 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:10 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44522 and the job result is failed.[0m
+Sep 27 12:13:15 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 8.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:15 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44669.[0m
+Sep 27 12:13:15 local-a cloudflared[65074]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:15 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:15 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:15 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44669 and the job result is failed.[0m
+Sep 27 12:13:20 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 9.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:20 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44816.[0m
+Sep 27 12:13:20 local-a cloudflared[65108]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:20 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:20 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:20 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44816 and the job result is failed.[0m
+Sep 27 12:13:26 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 10.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:26 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44963.[0m
+Sep 27 12:13:26 local-a cloudflared[65159]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:26 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:26 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:26 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 44963 and the job result is failed.[0m
+Sep 27 12:13:31 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 11.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:31 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45110.[0m
+Sep 27 12:13:31 local-a cloudflared[65191]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:31 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:31 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:31 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45110 and the job result is failed.[0m
+Sep 27 12:13:36 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 12.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:36 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45257.[0m
+Sep 27 12:13:36 local-a cloudflared[65215]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:36 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:36 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:36 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45257 and the job result is failed.[0m
+Sep 27 12:13:41 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 13.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:41 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45404.[0m
+Sep 27 12:13:41 local-a cloudflared[65243]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:41 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:41 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:41 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45404 and the job result is failed.[0m
+Sep 27 12:13:43 local-a systemd[1]: Stopped cloudflared.service - Cloudflare Tunnel client.
+[0;38:5:245m░░ [0m[0;32mSubject: A stop job for unit cloudflared.service has finished[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA stop job for unit cloudflared.service has finished.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45551 and the job result is done.[0m
+Sep 27 12:13:43 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45551.[0m
+Sep 27 12:13:43 local-a cloudflared[65337]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:43 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:43 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:43 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45551 and the job result is failed.[0m
+Sep 27 12:13:49 local-a systemd[1]: cloudflared.service: Scheduled restart job, restart counter is at 1.
+[0;38:5:245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAutomatic restarting of the unit cloudflared.service has been scheduled, as the result for[0m
+[0;38:5:245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 27 12:13:49 local-a systemd[1]: Starting cloudflared.service - Cloudflare Tunnel client...
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has begun execution[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has begun execution.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45698.[0m
+Sep 27 12:13:49 local-a cloudflared[65369]: Tunnel credentials file '/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/.cloudflared/0f6f5d50-b4e3-4973-adbd-56e10fb0f7da.json' doesn't exist or is not a file
+Sep 27 12:13:49 local-a systemd[1]: [0;1;39m[0;1;31m[0;1;39mcloudflared.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mAn ExecStart= process belonging to unit cloudflared.service has exited.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 27 12:13:49 local-a systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185mcloudflared.service: Failed with result 'exit-code'.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe unit cloudflared.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 27 12:13:49 local-a systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start cloudflared.service - Cloudflare Tunnel client.[0m
+[0;38:5:245m░░ [0m[0;32mSubject: A start job for unit cloudflared.service has failed[0m
+[0;38:5:245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38:5:245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mA start job for unit cloudflared.service has finished with a failure.[0m
+[0;38:5:245m░░[0m [0;32m[0m
+[0;38:5:245m░░[0m [0;32mThe job identifier is 45698 and the job result is failed.[0m

@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --border: #27272a;
+}
+
+html {
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  min-height: 100vh;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  scroll-behavior: smooth;
+}
+
+/* Minimal clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Fast, buttery smooth animations */
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-fade {
+  animation: slideUpFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes contentFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-content-fade {
+  animation: contentFadeIn 0.22s ease-out forwards;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Modal and Backdrop smooth entrance/exit */
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes backdropFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modalZoomOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-out {
+  animation: backdropFadeOut 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: modalZoomIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-out {
+  animation: modalZoomOut 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 10px 2px rgba(244, 63, 94, 0.2);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* Google Lens / Gemini Fullscreen Inward Gradient Shimmer */
+@keyframes lensContainerFade {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.32;
+  }
+  45% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes lensSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(240deg);
+  }
+}
+
+.lens-screen-shimmer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 99999;
+  animation: lensContainerFade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  -webkit-mask-image:
+    linear-gradient(to bottom, black 0px, rgba(0,0,0,0.7) 15px, transparent 65px),
+    linear-gradient(to top, black 0px, rgba(0,0,0,0.7) 15px, transparent 65px),
+    linear-gradient(to right, black 0px, rgba(0,0,0,0.7) 15px, transparent 65px),
+    linear-gradient(to left, black 0px, rgba(0,0,0,0.7) 15px, transparent 65px);
+  -webkit-mask-composite: source-over;
+  mask-image:
+    linear-gradient(to bottom, black 0px, rgba(0,0,0,0.7) 15px, transparent 65px),
+    linear-gradient(to top, black 0px, rgba(0,0,0,0.7) 15px, transparent 65px),
+    linear-gradient(to right, black 0px, rgba(0,0,0,0.7) 15px, transparent 65px),
+    linear-gradient(to left, black 0px, rgba(0,0,0,0.7) 15px, transparent 65px);
+  mask-composite: add;
+}
+
+.lens-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 250vmax;
+  height: 250vmax;
+  transform-origin: center center;
+  background: conic-gradient(
+    from 0deg,
+    #4285F4 0deg,
+    #8A2BE2 45deg,
+    #E056FD 90deg,
+    #EA4335 135deg,
+    #F0932B 180deg,
+    #F6E58D 225deg,
+    #6AB04C 270deg,
+    #22A6B3 315deg,
+    #4285F4 360deg
+  );
+  animation: lensSpin 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+
+
+
+
