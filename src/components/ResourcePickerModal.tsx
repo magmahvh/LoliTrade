@@ -72,28 +72,36 @@ export function ResourcePickerModal({
     if (!listRef.current) return;
     const activeEl = listRef.current.children[selectedIndex] as HTMLElement;
     if (activeEl) {
-      activeEl.scrollIntoView({ block: "nearest" });
+      activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
   }, [selectedIndex]);
 
-  const handleKeyDownInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (filteredTargets.length === 0) return;
+  // Global keydown listener for arrow navigation & Enter when modal is open
+  useEffect(() => {
+    if (!isOpen) return;
 
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev + 1) % filteredTargets.length);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + filteredTargets.length) % filteredTargets.length);
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      const chosen = filteredTargets[selectedIndex];
-      if (chosen) {
-        onSelectTarget(chosen);
-        onClose();
+    const handleWindowKeyDown = (e: KeyboardEvent) => {
+      if (filteredTargets.length === 0) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setSelectedIndex((prev) => (prev + 1) % filteredTargets.length);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setSelectedIndex((prev) => (prev - 1 + filteredTargets.length) % filteredTargets.length);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = filteredTargets[selectedIndex];
+        if (chosen) {
+          onSelectTarget(chosen);
+          onClose();
+        }
       }
-    }
-  };
+    };
+
+    window.addEventListener("keydown", handleWindowKeyDown);
+    return () => window.removeEventListener("keydown", handleWindowKeyDown);
+  }, [isOpen, filteredTargets, selectedIndex, onSelectTarget, onClose]);
 
   // Direct targets (distance === 1)
   const directTargets = useMemo(() => {
@@ -107,42 +115,41 @@ export function ResourcePickerModal({
       zIndex={60}
       maxWidth="max-w-lg"
     >
-      <div className="flex flex-col max-h-[85vh]">
+      <div className="flex flex-col max-h-[85vh] bg-white dark:bg-zinc-950">
         {/* Modal Header */}
-        <div className="p-4 border-b border-zinc-800 flex items-center justify-between gap-3">
+        <div className="p-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-3 bg-white dark:bg-zinc-950">
           <div>
-            <h3 className="text-sm sm:text-base font-semibold text-zinc-100">
+            <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-zinc-100">
               Выбрать ресурс
             </h3>
-            <p className="text-[11px] text-zinc-500">
+            <p className="text-[11px] text-slate-500 dark:text-zinc-500">
               Обмен из {currentItem.name} ({targets.length} вариантов)
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-900 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Search Bar */}
-        <div className="p-4 border-b border-zinc-800/80 bg-zinc-950/60">
+        <div className="p-4 border-b border-slate-200 dark:border-zinc-800/80 bg-slate-50 dark:bg-zinc-950/60">
           <div className="relative flex items-center">
-            <Search className="absolute left-3 w-4 h-4 text-zinc-500 pointer-events-none" />
+            <Search className="absolute left-3 w-4 h-4 text-slate-400 dark:text-zinc-500 pointer-events-none" />
             <input
               ref={inputRef}
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={handleKeyDownInput}
               placeholder="Поиск по названию предмета..."
-              className="w-full pl-9 pr-9 py-2.5 bg-zinc-900 border border-zinc-700/80 rounded-xl text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
+              className="w-full pl-9 pr-9 py-2.5 bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700/80 rounded-xl text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500 transition-colors"
             />
             {query && (
               <button
                 onClick={() => setQuery("")}
-                className="absolute right-2.5 p-1 rounded text-zinc-500 hover:text-zinc-200"
+                className="absolute right-2.5 p-1 rounded text-slate-400 hover:text-slate-600 dark:text-zinc-500 dark:hover:text-zinc-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -152,8 +159,8 @@ export function ResourcePickerModal({
           {/* Quick chips */}
           {!query && directTargets.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
-              <span className="text-[10px] uppercase font-semibold text-zinc-500 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-emerald-400" />
+              <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-zinc-500 flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-emerald-500 dark:text-emerald-400" />
                 Прямой обмен:
               </span>
               {directTargets.map((dt, idx) => (
@@ -164,7 +171,7 @@ export function ResourcePickerModal({
                     onSelectTarget(dt);
                     onClose();
                   }}
-                  className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800 text-[11px] text-zinc-300 transition-colors"
+                  className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-[11px] text-slate-700 dark:text-zinc-300 transition-colors"
                 >
                   <ItemImage
                     icon={dt.icon}
@@ -182,14 +189,14 @@ export function ResourcePickerModal({
         </div>
 
         {/* Items List */}
-        <div ref={listRef} className="flex-1 overflow-y-auto divide-y divide-zinc-900/80 p-2 space-y-0.5">
+        <div ref={listRef} className="flex-1 overflow-y-auto p-2 space-y-1 bg-white dark:bg-zinc-950">
           {loadingTargets ? (
-            <div className="py-12 flex flex-col items-center justify-center gap-2 text-xs text-zinc-500">
-              <Loader2 className="w-5 h-5 animate-spin text-emerald-400" />
+            <div className="py-12 flex flex-col items-center justify-center gap-2 text-xs text-slate-500 dark:text-zinc-500">
+              <Loader2 className="w-5 h-5 animate-spin text-emerald-500 dark:text-emerald-400" />
               <span>Загрузка списка ресурсов...</span>
             </div>
           ) : filteredTargets.length === 0 ? (
-            <div className="py-12 text-center text-xs text-zinc-500">
+            <div className="py-12 text-center text-xs text-slate-500 dark:text-zinc-500">
               Предметы не найдены
             </div>
           ) : (
@@ -198,18 +205,18 @@ export function ResourcePickerModal({
               const isFocused = idx === selectedIndex;
               return (
                 <div
-                  key={idx}
+                  key={`${target.name}-${target.id ?? idx}`}
                   onClick={() => {
                     onSelectTarget(target);
                     onClose();
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all duration-100 ${
-                    isSelected
-                      ? "bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 shadow-2xs"
-                      : isFocused
-                      ? "bg-zinc-850/90 border border-zinc-700 text-zinc-100 shadow-2xs translate-x-0.5"
-                      : "hover:bg-zinc-900/80 border border-transparent"
+                  className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-colors duration-150 border ${
+                    isFocused
+                      ? "bg-emerald-50 dark:bg-zinc-800/95 border-emerald-500/60 translate-x-1"
+                      : isSelected
+                      ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-500/40 text-emerald-800 dark:text-emerald-300"
+                      : "hover:bg-slate-50 dark:hover:bg-zinc-900/70 border-transparent text-slate-700 dark:text-zinc-300"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -219,30 +226,47 @@ export function ResourcePickerModal({
                       itemKey={target.key}
                       name={target.name}
                       size={32}
-                      className="bg-zinc-900 border-zinc-800 flex-shrink-0"
+                      className={`bg-slate-100 dark:bg-zinc-900 rounded-lg flex-shrink-0 transition-colors ${
+                        isFocused ? "border border-emerald-500/40" : "border border-slate-200 dark:border-zinc-800"
+                      }`}
                     />
                     <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-medium text-zinc-200 truncate">
+                      <div
+                        className={`text-xs sm:text-sm font-medium truncate transition-colors ${
+                          isFocused
+                            ? "text-emerald-700 dark:text-emerald-300 font-semibold"
+                            : isSelected
+                            ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                            : "text-slate-800 dark:text-zinc-200"
+                        }`}
+                      >
                         {target.name}
                       </div>
-                      <div className="text-[10px] text-zinc-500 truncate">
+                      <div className="text-[10px] text-slate-500 dark:text-zinc-500 truncate">
                         {target.section}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 pl-2 flex-shrink-0">
+                    {isFocused && (
+                      <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-500/30 px-1.5 py-0.5 rounded">
+                        Enter ↵
+                      </span>
+                    )}
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded font-mono ${
+                      className={`text-[10px] px-2 py-0.5 rounded font-mono transition-colors ${
                         target.distance === 1
-                          ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                          : "bg-zinc-800 text-zinc-400"
+                          ? "bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-500/20"
+                          : isFocused
+                          ? "bg-slate-200 dark:bg-zinc-700/80 text-slate-800 dark:text-zinc-200"
+                          : "bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400"
                       }`}
                     >
                       {target.distance === 1 ? "Прямой обмен" : `${target.distance} шага`}
                     </span>
                     {isSelected && (
-                      <Check className="w-4 h-4 text-emerald-400" />
+                      <Check className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
                     )}
                   </div>
                 </div>
@@ -251,18 +275,18 @@ export function ResourcePickerModal({
           )}
         </div>
 
-        {/* Footer with counts & keyboard hints (no redundant duplicate cancel button) */}
-        <div className="px-4 py-2.5 border-t border-zinc-800/90 bg-zinc-950/70 flex items-center justify-between text-xs text-zinc-500 select-none">
-          <span>Найдено вариантов: <span className="font-mono text-zinc-300 font-medium">{filteredTargets.length}</span></span>
-          <div className="flex items-center gap-2 text-[11px] text-zinc-500">
+        {/* Footer with counts & keyboard hints */}
+        <div className="px-4 py-2.5 border-t border-slate-200 dark:border-zinc-800/90 bg-slate-50 dark:bg-zinc-950/70 flex items-center justify-between text-xs text-slate-500 dark:text-zinc-500 select-none">
+          <span>Найдено вариантов: <span className="font-mono text-slate-700 dark:text-zinc-300 font-medium">{filteredTargets.length}</span></span>
+          <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-zinc-500">
             <span className="hidden sm:inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-700/80 font-mono text-[10px] text-zinc-300">↑</kbd>
-              <kbd className="px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-700/80 font-mono text-[10px] text-zinc-300">↓</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700/80 font-mono text-[10px] text-slate-700 dark:text-zinc-300">↑</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700/80 font-mono text-[10px] text-slate-700 dark:text-zinc-300">↓</kbd>
               <span>навигация</span>
             </span>
-            <span className="hidden sm:inline text-zinc-700">•</span>
+            <span className="hidden sm:inline text-slate-300 dark:text-zinc-700">•</span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-700/80 font-mono text-[10px] text-zinc-300">Enter</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700/80 font-mono text-[10px] text-slate-700 dark:text-zinc-300">Enter</kbd>
               <span>выбрать</span>
             </span>
           </div>

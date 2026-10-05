@@ -111,16 +111,21 @@ export function BaseModal({
         closeOnEscape,
         onClose: () => onCloseRef.current(),
       });
-    } else if (rendered) {
+    } else if (rendered && !isAnimatingOut) {
       setIsAnimatingOut(true);
       unregisterModal(modalId);
-      const timer = setTimeout(() => {
-        setRendered(false);
-        setIsAnimatingOut(false);
-      }, 160);
-      return () => clearTimeout(timer);
     }
-  }, [isOpen, modalId, zIndex, closeOnEscape, rendered]);
+  }, [isOpen, modalId, zIndex, closeOnEscape, rendered, isAnimatingOut]);
+
+  // Complete exit animation after 200ms
+  useEffect(() => {
+    if (!isAnimatingOut) return;
+    const timer = setTimeout(() => {
+      setRendered(false);
+      setIsAnimatingOut(false);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [isAnimatingOut]);
 
   // Clean up on unmount
   useEffect(() => {
@@ -138,7 +143,7 @@ export function BaseModal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 w-screen h-screen bg-black/80 backdrop-blur-sm ${alignClasses} ${
+      className={`fixed inset-0 w-screen h-screen bg-slate-900/35 dark:bg-black/80 backdrop-blur-xs ${alignClasses} ${
         isAnimatingOut ? "animate-backdrop-out" : "animate-backdrop-in"
       } ${backdropClassName}`}
       style={{ zIndex }}
@@ -155,7 +160,7 @@ export function BaseModal({
       }}
     >
       <div
-        className={`relative w-full ${maxWidth} bg-zinc-950 border border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden text-zinc-200 ${
+        className={`relative w-full ${maxWidth} bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden text-slate-800 dark:text-zinc-200 ${
           isAnimatingOut ? "animate-modal-out" : "animate-modal-in"
         } ${className}`}
         role="dialog"

@@ -2,9 +2,19 @@
 
 import React, { createContext, useContext, useState, useRef, useEffect } from "react";
 
+export interface BloodMagicNavTarget {
+  subtab: "altar" | "rituals";
+  tier?: number;
+  ritualKey?: string;
+}
+
 interface SearchContextType {
   search: string;
   setSearch: (val: string) => void;
+  activeTab: string;
+  setActiveTab: (val: string) => void;
+  bloodMagicTarget: BloodMagicNavTarget | null;
+  setBloodMagicTarget: (target: BloodMagicNavTarget | null) => void;
   isSearchModalOpen: boolean;
   openSearchModal: () => void;
   closeSearchModal: () => void;
@@ -17,6 +27,8 @@ const SearchContext = createContext<SearchContextType | undefined>(undefined);
 
 export function SearchProvider({ children }: { children: React.ReactNode }) {
   const [search, setSearch] = useState<string>("");
+  const [activeTab, setActiveTab] = useState<string>("warps");
+  const [bloodMagicTarget, setBloodMagicTarget] = useState<BloodMagicNavTarget | null>(null);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState<boolean>(false);
   const [selectedItemForModal, setSelectedItemForModal] = useState<any | null>(null);
   const [isAltPressed, setIsAltPressed] = useState<boolean>(false);
@@ -98,6 +110,10 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
       value={{
         search,
         setSearch,
+        activeTab,
+        setActiveTab,
+        bloodMagicTarget,
+        setBloodMagicTarget,
         isSearchModalOpen,
         openSearchModal,
         closeSearchModal,

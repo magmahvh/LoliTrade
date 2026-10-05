@@ -7,9 +7,11 @@ import { ItemImage } from "./ItemImage";
 import { TradeModal } from "./TradeModal";
 import { SearchModal } from "./SearchModal";
 import { CustomTradeModal } from "./CustomTradeModal";
+import { BloodMagicDashboard } from "./bloodmagic/BloodMagicDashboard";
 import { Loader2, Coins, ChevronDown, ArrowUp, ArrowUpDown, X, Copy, Check, ArrowRightLeft } from "lucide-react";
 import { useSearch } from "@/context/SearchContext";
 import { formatItemQty, formatTradeAnswer } from "@/lib/format";
+import { recordStat } from "@/lib/client-stats";
 
 interface PricesDashboardProps {
   initialData?: PricesApiResponse;
@@ -21,6 +23,7 @@ const MAIN_TABS = [
   { id: "warps", label: "Таблица варпов" },
   { id: "coins", label: "Цены в монетах" },
   { id: "services", label: "Услуги" },
+  { id: "bloodmagic", label: "BloodMagic" },
 ] as const;
 
 const RU_TO_EN: Record<string, string> = {
@@ -540,13 +543,14 @@ export function PricesDashboard({ initialData }: PricesDashboardProps) {
   const {
     search,
     setSearch,
+    activeTab,
+    setActiveTab,
     selectedItemForModal,
     setSelectedItemForModal,
     isSearchModalOpen,
     closeSearchModal,
   } = useSearch();
 
-  const [activeTab, setActiveTab] = useState<string>("warps");
   const [items, setItems] = useState<PriceItem[]>(initialData?.items || []);
   const [mods, setMods] = useState<{ name: string; count: number }[]>(
     initialData?.mods || []
@@ -577,6 +581,7 @@ export function PricesDashboard({ initialData }: PricesDashboardProps) {
     if (item) {
       setIsCustomTradeOpen(false);
       closeSearchModal();
+      recordStat("view_price");
     }
     setSelectedItem(item);
   };
@@ -666,6 +671,60 @@ export function PricesDashboard({ initialData }: PricesDashboardProps) {
   const tabsButtonsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0, opacity: 0 });
 
+  // Sliding mod indicator (left sidebar)
+  const modsContainerRef = useRef<HTMLDivElement | null>(null);
+  const modsContentRef = useRef<HTMLDivElement | null>(null);
+  const modButtonsRef = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const [modIndicatorStyle, setModIndicatorStyle] = useState({ top: 0, height: 0, opacity: 0 });
+
+  // Dynamic smooth height animation for left sidebar mods container
+  const isFirstHeightMeasure = useRef(true);
+  const [containerHeight, setContainerHeight] = useState<number | undefined>(undefined);
+  const [isOverflowing, setIsOverflowing] = useState<boolean>(false);
+  const [enableHeightTransition, setEnableHeightTransition] = useState(false);
+
+  useEffect(() => {
+    const el = modsContentRef.current;
+    if (!el) return;
+
+    const checkHeight = () => {
+      if (!modsContentRef.current) return;
+      const h = modsContentRef.current.offsetHeight;
+      if (h > 0) {
+        const fullHeight = Math.ceil(h) + 2; // +2 for container top and bottom border (1px each)
+        const maxHeight = window.innerHeight - 104; // 100vh - 6.5rem
+        const overflows = fullHeight > maxHeight;
+
+        setIsOverflowing(overflows);
+        setContainerHeight(overflows ? maxHeight : fullHeight);
+
+        if (!overflows && modsContainerRef.current) {
+          modsContainerRef.current.scrollTop = 0;
+        }
+
+        if (isFirstHeightMeasure.current) {
+          isFirstHeightMeasure.current = false;
+          requestAnimationFrame(() => {
+            setEnableHeightTransition(true);
+          });
+        }
+      }
+    };
+
+    const observer = new ResizeObserver(() => {
+      checkHeight();
+    });
+
+    observer.observe(el);
+    window.addEventListener("resize", checkHeight);
+    checkHeight();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", checkHeight);
+    };
+  }, [activeTab]);
+
   const observerTargetRef = useRef<HTMLDivElement | null>(null);
   const isFirstRender = useRef(true);
 
@@ -681,6 +740,27 @@ export function PricesDashboard({ initialData }: PricesDashboardProps) {
       });
     }
   }, [activeTab]);
+
+  // Update sliding mod indicator position (left sidebar)
+  useEffect(() => {
+    const updatePosition = () => {
+      const key = selectedMod.toLowerCase();
+      const activeEl = modButtonsRef.current.get(key) || modButtonsRef.current.get("all");
+      if (activeEl) {
+        setModIndicatorStyle({
+          top: activeEl.offsetTop,
+          height: activeEl.offsetHeight,
+          opacity: 1,
+        });
+      } else {
+        setModIndicatorStyle((prev) => ({ ...prev, opacity: 0 }));
+      }
+    };
+
+    updatePosition();
+    const rafId = requestAnimationFrame(updatePosition);
+    return () => cancelAnimationFrame(rafId);
+  }, [selectedMod, mods, activeTab]);
 
   // Scroll listener for "Scroll to top" button
   useEffect(() => {
@@ -701,6 +781,7 @@ export function PricesDashboard({ initialData }: PricesDashboardProps) {
 
   // Fetch Page 1 on filter changes
   const fetchPageOne = useCallback(async () => {
+    if (activeTab === "bloodmagic") return;
     setLoadingInitial(true);
     try {
       const params = new URLSearchParams();
@@ -739,6 +820,7 @@ export function PricesDashboard({ initialData }: PricesDashboardProps) {
 
   // Infinite scroll load next page
   const loadMoreItems = useCallback(async () => {
+    if (activeTab === "bloodmagic") return;
     if (loadingMore || loadingInitial || !hasMore) return;
 
     setLoadingMore(true);
@@ -792,7 +874,9 @@ export function PricesDashboard({ initialData }: PricesDashboardProps) {
 
   const handleTabChange = (tabId: string) => {
     setActiveTab(tabId);
-    setSelectedMod("all");
+    if (tabId !== "bloodmagic") {
+      setSelectedMod("all");
+    }
   };
 
   const scrollToTop = () => {
@@ -840,64 +924,83 @@ export function PricesDashboard({ initialData }: PricesDashboardProps) {
         </div>
 
         {/* Right: Active Search Info & Sort */}
-        <div className="flex items-center gap-2.5 self-start sm:self-center">
-          {search && (
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">
-              <span className="text-zinc-500">Поиск:</span>
-              <span className="font-medium text-zinc-100 truncate max-w-[120px]">{search}</span>
-              <button
-                onClick={() => setSearch("")}
-                className="text-zinc-500 hover:text-zinc-300 ml-0.5"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
+        {activeTab !== "bloodmagic" && (
+          <div className="flex items-center gap-2.5 self-start sm:self-center">
+            {search && (
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">
+                <span className="text-zinc-500">Поиск:</span>
+                <span className="font-medium text-zinc-100 truncate max-w-[120px]">{search}</span>
+                <button
+                  onClick={() => setSearch("")}
+                  className="text-zinc-500 hover:text-zinc-300 ml-0.5"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
 
-          {/* Sort Select */}
-          <div className="relative">
-            <select
-              value={`${sortBy}-${sortOrder}`}
-              onChange={(e) => {
-                const [sb, so] = e.target.value.split("-") as [typeof sortBy, typeof sortOrder];
-                setSortBy(sb);
-                setSortOrder(so);
-              }}
-              className="py-1.5 pl-3 pr-8 bg-zinc-900 border border-zinc-800 rounded-lg text-xs font-medium text-zinc-200 focus:outline-none focus:border-zinc-600 transition-colors cursor-pointer appearance-none"
-            >
-              <option value="name-asc">Название (А - Я)</option>
-              <option value="name-desc">Название (Я - А)</option>
-              <option value="exchanges-desc">Больше рецептов</option>
-            </select>
-            <ArrowUpDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-zinc-500" />
+            {/* Sort Select */}
+            <div className="relative">
+              <select
+                value={`${sortBy}-${sortOrder}`}
+                onChange={(e) => {
+                  const [sb, so] = e.target.value.split("-") as [typeof sortBy, typeof sortOrder];
+                  setSortBy(sb);
+                  setSortOrder(so);
+                }}
+                className="py-1.5 pl-3 pr-8 bg-zinc-900 border border-zinc-800 rounded-lg text-xs font-medium text-zinc-200 focus:outline-none focus:border-zinc-600 transition-colors cursor-pointer appearance-none"
+              >
+                <option value="name-asc">Название (А - Я)</option>
+                <option value="name-desc">Название (Я - А)</option>
+                <option value="exchanges-desc">Больше рецептов</option>
+              </select>
+              <ArrowUpDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-zinc-500" />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Main Layout: Fixed Left Sidebar + Main Content */}
-      <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 items-start">
+      {/* Main Layout: Fixed Left Sidebar + Main Content or Blood Magic */}
+      <div className={activeTab === "bloodmagic" ? "block" : "hidden"}>
+        <BloodMagicDashboard isActive={activeTab === "bloodmagic"} />
+      </div>
+
+      <div
+        className={`grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 items-start ${
+          activeTab === "bloodmagic" ? "hidden" : ""
+        }`}
+      >
         {/* Left Sticky Sidebar for Mods */}
         <aside className="md:col-span-1 md:sticky md:top-20 z-20 self-start space-y-2">
-          {/* Button "Создать обмен" for warps table */}
-          {activeTab === "warps" && (
-            <button
-              type="button"
-              onClick={handleOpenCustomTrade}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800/90 hover:border-zinc-700 font-medium text-xs sm:text-sm shadow-xs transition-colors duration-150 active:scale-[0.98] group cursor-pointer mb-1.5"
-            >
-              <ArrowRightLeft className="w-4 h-4 text-zinc-400 group-hover:text-emerald-400 transition-colors duration-150 shrink-0" />
-              <span className="font-semibold text-zinc-300 group-hover:text-white transition-colors duration-150">
-                Создать обмен
-              </span>
-            </button>
-          )}
+          {/* Button "Создать обмен" for warps table - smoothly expands / collapses */}
+          <div
+            className={`grid transition-all duration-300 ease-out overflow-hidden ${
+              activeTab === "warps"
+                ? "grid-rows-[1fr] opacity-100 mb-2 translate-y-0"
+                : "grid-rows-[0fr] opacity-0 mb-0 -translate-y-1 pointer-events-none"
+            }`}
+          >
+            <div className="overflow-hidden min-h-0">
+              <button
+                type="button"
+                onClick={handleOpenCustomTrade}
+                tabIndex={activeTab === "warps" ? 0 : -1}
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800/90 hover:border-zinc-700 font-medium text-xs sm:text-sm shadow-xs transition-colors duration-150 active:scale-[0.98] group cursor-pointer"
+              >
+                <ArrowRightLeft className="w-4 h-4 text-zinc-400 group-hover:text-emerald-400 transition-colors duration-150 shrink-0" />
+                <span className="font-semibold text-zinc-300 group-hover:text-white transition-colors duration-150">
+                  Создать обмен
+                </span>
+              </button>
+            </div>
+          </div>
 
           <div className="flex items-center justify-between text-xs font-medium text-zinc-400 px-1">
             <span>Моды и разделы</span>
             {selectedMod !== "all" && (
               <button
                 onClick={() => setSelectedMod("all")}
-                className="text-zinc-500 hover:text-zinc-300 transition-colors active:scale-90"
+                className="text-zinc-500 hover:text-zinc-300 transition-all duration-150 active:scale-90 animate-in fade-in zoom-in-95 duration-150"
               >
                 Сбросить
               </button>
@@ -905,40 +1008,86 @@ export function PricesDashboard({ initialData }: PricesDashboardProps) {
           </div>
 
           {/* Desktop Fixed Vertical List */}
-          <div className="hidden md:flex flex-col space-y-0.5 bg-zinc-950 border border-zinc-800/80 rounded-xl p-1.5 max-h-[calc(100vh-6.5rem)] overflow-y-auto shadow-sm">
-            <button
-              onClick={() => setSelectedMod("all")}
-              className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between transition-colors duration-150 ${
-                selectedMod === "all"
-                  ? "bg-zinc-800 text-zinc-100 font-semibold shadow-xs"
-                  : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
-              }`}
+          <div
+            ref={modsContainerRef}
+            className={`hidden md:flex flex-col bg-zinc-950 border border-zinc-800/80 rounded-xl shadow-sm relative no-scrollbar ${
+              isOverflowing ? "overflow-y-auto" : "overflow-hidden"
+            } ${enableHeightTransition ? "transition-[height] duration-300 ease-out" : ""}`}
+            style={{
+              height: containerHeight !== undefined ? `${containerHeight}px` : undefined,
+              maxHeight: "calc(100vh - 6.5rem)",
+            }}
+          >
+            <div
+              ref={modsContentRef}
+              className="p-1.5 flex flex-col space-y-0.5 relative w-full"
             >
-              <span>Все моды</span>
-              <span className="text-[11px] text-zinc-500 font-mono">
-                {mods.reduce((acc, m) => acc + m.count, 0)}
-              </span>
-            </button>
+              {/* Sliding vertical background pill indicator */}
+              <div
+                className="absolute left-1.5 right-1.5 bg-zinc-800/90 border border-zinc-700/60 rounded-lg shadow-sm transition-all duration-200 ease-out pointer-events-none"
+                style={{
+                  top: `${modIndicatorStyle.top}px`,
+                  height: `${modIndicatorStyle.height}px`,
+                  opacity: modIndicatorStyle.opacity,
+                }}
+              >
+                {/* Subtle emerald left edge indicator */}
+                <div className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-emerald-400" />
+              </div>
 
-            {mods.map((m) => {
-              const isSelected = selectedMod.toLowerCase() === m.name.toLowerCase();
-              return (
+              <div key={activeTab} className="flex flex-col space-y-0.5 animate-content-fade">
                 <button
-                  key={m.name}
-                  onClick={() => setSelectedMod(m.name)}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between transition-colors duration-150 ${
-                    isSelected
-                      ? "bg-zinc-800 text-zinc-100 font-semibold shadow-xs"
-                      : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
+                  ref={(el) => {
+                    if (el) modButtonsRef.current.set("all", el);
+                    else modButtonsRef.current.delete("all");
+                  }}
+                  onClick={() => setSelectedMod("all")}
+                  className={`relative z-10 w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between transition-colors duration-150 active:scale-[0.99] ${
+                    selectedMod === "all"
+                      ? "text-zinc-100 font-semibold"
+                      : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/40"
                   }`}
                 >
-                  <span className="truncate pr-2">{m.name}</span>
-                  <span className="text-[11px] text-zinc-500 font-mono flex-shrink-0">
-                    {m.count}
+                  <span>Все моды</span>
+                  <span
+                    className={`text-[11px] font-mono transition-colors duration-150 ${
+                      selectedMod === "all" ? "text-emerald-400/90 font-medium" : "text-zinc-500"
+                    }`}
+                  >
+                    {mods.reduce((acc, m) => acc + m.count, 0)}
                   </span>
                 </button>
-              );
-            })}
+
+                {mods.map((m) => {
+                  const isSelected = selectedMod.toLowerCase() === m.name.toLowerCase();
+                  return (
+                    <button
+                      key={m.name}
+                      ref={(el) => {
+                        const key = m.name.toLowerCase();
+                        if (el) modButtonsRef.current.set(key, el);
+                        else modButtonsRef.current.delete(key);
+                      }}
+                      onClick={() => setSelectedMod(m.name)}
+                      className={`relative z-10 w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between transition-colors duration-150 active:scale-[0.99] ${
+                        isSelected
+                          ? "text-zinc-100 font-semibold"
+                          : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/40"
+                      }`}
+                    >
+                      <span className="truncate pr-2">{m.name}</span>
+                      <span
+                        className={`text-[11px] font-mono flex-shrink-0 transition-colors duration-150 ${
+                          isSelected ? "text-emerald-400/90 font-medium" : "text-zinc-500"
+                        }`}
+                      >
+                        {m.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           {/* Mobile Select */}

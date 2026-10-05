@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 :root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --border: #e2e8f0;
+}
+
+html.dark {
   --background: #09090b;
   --foreground: #f4f4f5;
   --border: #27272a;
@@ -11,6 +17,29 @@
 html {
   scrollbar-gutter: stable;
   overflow-y: scroll;
+}
+
+/* Telegram-style Circular View Transition - 60/120+ FPS Hardware-Accelerated */
+::view-transition-group(root),
+::view-transition-image-pair(root) {
+  animation: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none !important;
+  mix-blend-mode: normal !important;
+  height: 100% !important;
+  overflow: clip !important;
+}
+
+::view-transition-old(root) {
+  z-index: 1 !important;
+}
+
+::view-transition-new(root) {
+  z-index: 999999 !important;
+  will-change: clip-path;
 }
 
 body {
@@ -39,6 +68,18 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -95,64 +136,63 @@ body {
 
 /* Modal and Backdrop smooth entrance/exit */
 @keyframes backdropFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes backdropFadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes modalZoomIn {
-  from {
+  0% {
     opacity: 0;
-    transform: scale(0.95) translateY(8px);
+    transform: scale(0.94) translateY(10px);
   }
-  to {
+  100% {
     opacity: 1;
     transform: scale(1) translateY(0);
   }
 }
 
 @keyframes modalZoomOut {
-  from {
+  0% {
     opacity: 1;
     transform: scale(1) translateY(0);
   }
-  to {
+  100% {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
+    transform: scale(0.93) translateY(12px);
   }
 }
 
 .animate-backdrop-in {
-  animation: backdropFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: backdropFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-backdrop-out {
-  animation: backdropFadeOut 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: backdropFadeOut 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
 }
 
 .animate-modal-in {
-  animation: modalZoomIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalZoomIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
 }
 
 .animate-modal-out {
-  animation: modalZoomOut 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 10px 2px rgba(244, 63, 94, 0.2);
-  }
-}
-
-.pulse-glow {
-  animation: pulseGlow 2.5s infinite;
+  animation: modalZoomOut 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 /* Google Lens / Gemini Fullscreen Inward Gradient Shimmer */
@@ -223,7 +263,713 @@ body {
   animation: lensSpin 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
 
+/* =========================================================
+   LIGHT THEME CSS OVERRIDES (Targeted & 100% Clean)
+   ========================================================= */
+html.light .bg-zinc-950 {
+  background-color: #f8fafc !important;
+}
 
+html.light .bg-zinc-950\/90,
+html.light .bg-zinc-950\/80,
+html.light .bg-zinc-950\/70,
+html.light .bg-zinc-950\/60,
+html.light .bg-zinc-950\/50,
+html.light .bg-zinc-950\/40 {
+  background-color: #ffffff !important;
+}
 
+html.light .bg-zinc-900 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-zinc-900\/90,
+html.light .bg-zinc-900\/80,
+html.light .bg-zinc-900\/70,
+html.light .bg-zinc-900\/60,
+html.light .bg-zinc-900\/50,
+html.light .bg-zinc-900\/40,
+html.light .bg-zinc-900\/30 {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-zinc-800 {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-zinc-800\/90,
+html.light .bg-zinc-800\/80,
+html.light .bg-zinc-800\/70,
+html.light .bg-zinc-800\/60,
+html.light .bg-zinc-800\/50,
+html.light .bg-zinc-800\/40,
+html.light .bg-zinc-800\/30 {
+  background-color: #f1f5f9 !important;
+}
+
+/* Modals & Dialogs in Light Mode */
+html.light [role="dialog"],
+html.light [role="dialog"] > div,
+html.light .max-w-md,
+html.light .max-w-lg,
+html.light .max-w-xl,
+html.light .max-w-2xl {
+  background-color: #ffffff !important;
+}
+
+html.light .fixed.inset-0.bg-black\/80,
+html.light .fixed.inset-0.bg-black\/70,
+html.light .fixed.inset-0.bg-black\/60 {
+  background-color: rgba(15, 23, 42, 0.4) !important;
+}
+
+/* Light Theme Borders */
+html.light .border-zinc-900,
+html.light .border-zinc-900\/90,
+html.light .border-zinc-900\/80,
+html.light .border-zinc-900\/70,
+html.light .border-zinc-900\/60,
+html.light .border-zinc-900\/50,
+html.light .border-zinc-800,
+html.light .border-zinc-800\/90,
+html.light .border-zinc-800\/80,
+html.light .border-zinc-800\/70,
+html.light .border-zinc-800\/60,
+html.light .border-zinc-800\/50,
+html.light .border-zinc-800\/40,
+html.light .border-zinc-800\/30,
+html.light .divide-zinc-800\/60 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-zinc-800 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-zinc-900\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .border-zinc-700,
+html.light .border-zinc-700\/80,
+html.light .border-zinc-700\/70,
+html.light .border-zinc-700\/60,
+html.light .border-zinc-700\/50 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Light theme typography */
+html.light .text-zinc-100 {
+  color: #0f172a !important;
+}
+
+html.light .text-zinc-200 {
+  color: #1e293b !important;
+}
+
+html.light .text-zinc-300 {
+  color: #334155 !important;
+}
+
+html.light .text-zinc-400 {
+  color: #64748b !important;
+}
+
+html.light .text-zinc-500 {
+  color: #64748b !important;
+}
+
+html.light .text-zinc-600 {
+  color: #94a3b8 !important;
+}
+
+/* Interactive & hover states in light theme */
+html.light .hover\:bg-zinc-900\/50:hover,
+html.light .hover\:bg-zinc-900\/40:hover,
+html.light .hover\:bg-zinc-900\/70:hover,
+html.light .hover\:bg-zinc-900\/80:hover,
+html.light .hover\:bg-zinc-900:hover,
+html.light .hover\:bg-zinc-800\/90:hover,
+html.light .hover\:bg-zinc-800\/60:hover,
+html.light .hover\:bg-zinc-800:hover {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .hover\:border-zinc-700:hover,
+html.light .hover\:border-zinc-700\/90:hover,
+html.light .hover\:border-zinc-600:hover {
+  border-color: #94a3b8 !important;
+}
+
+html.light .hover\:text-zinc-100:hover,
+html.light .hover\:text-zinc-200:hover,
+html.light .hover\:text-zinc-300:hover,
+html.light .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+
+html.light .group:hover .group-hover\:text-white {
+  color: #0f172a !important;
+}
+
+html.light .group:hover .group-hover\:text-zinc-200,
+html.light .group:hover .group-hover\:text-zinc-300 {
+  color: #1e293b !important;
+}
+
+html.light .group:hover .group-hover\:text-zinc-400 {
+  color: #475569 !important;
+}
+
+html.light .group:hover .group-hover\:border-zinc-700 {
+  border-color: #94a3b8 !important;
+}
+
+/* Forms & inputs */
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.light select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Badges & Pills */
+html.light .text-emerald-400,
+html.light .text-emerald-300 {
+  color: #059669 !important;
+}
+
+html.light .bg-emerald-500\/10 {
+  background-color: #ecfdf5 !important;
+}
+
+html.light .border-emerald-500\/20,
+html.light .border-emerald-500\/30,
+html.light .border-emerald-500\/40 {
+  border-color: #a7f3d0 !important;
+}
+
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #d97706 !important;
+}
+
+html.light .bg-amber-500\/10,
+html.light .bg-amber-500\/5 {
+  background-color: #fffbeb !important;
+}
+
+html.light .border-amber-500\/20,
+html.light .border-amber-500\/30 {
+  border-color: #fde68a !important;
+}
+
+html.light .text-indigo-400,
+html.light .text-indigo-300 {
+  color: #4f46e5 !important;
+}
+
+html.light .bg-indigo-500\/10 {
+  background-color: #eef2ff !important;
+}
+
+html.light .border-indigo-500\/20,
+html.light .border-indigo-500\/30,
+html.light .border-indigo-500\/40 {
+  border-color: #c7d2fe !important;
+}
+
+html.light .text-rose-500 {
+  color: #e11d48 !important;
+}
+
+html.light .bg-rose-500\/10 {
+  background-color: #fff1f2 !important;
+}
+
+html.light .border-rose-500\/20,
+html.light .border-rose-500\/30 {
+  border-color: #fecdd3 !important;
+}
+
+html.light .text-purple-400,
+html.light .text-purple-500 {
+  color: #9333ea !important;
+}
+
+html.light .bg-purple-500\/10 {
+  background-color: #faf5ff !important;
+}
+
+html.light .border-purple-500\/20,
+html.light .border-purple-500\/30 {
+  border-color: #e9d5ff !important;
+}
+
+/* Scroll to top button */
+html.light .fixed.bottom-6.right-6 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+html.light .fixed.bottom-6.right-6:hover {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Kbd */
+html.light kbd {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* =========================================================
+   BLOOD MAGIC LIGHT THEME OVERRIDES (Clean Slate & Crimson)
+   ========================================================= */
+html.light .bloodmagic-banner {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+html.light .bloodmagic-banner .pointer-events-none.blur-3xl {
+  display: none !important;
+}
+
+html.light .bloodmagic-avatar {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  box-shadow: none !important;
+}
+
+html.light .bloodmagic-avatar svg {
+  color: #dc2626 !important;
+  fill: #dc2626 !important;
+  filter: none !important;
+}
+
+html.light .bloodmagic-badge {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #fca5a5 !important;
+}
+
+/* Subtabs Switcher - Modern segmented control matching main dashboard tabs */
+html.light .bloodmagic-subtabs-bar {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light .bloodmagic-pill {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .bloodmagic-subtabs-bar button {
+  color: #64748b !important;
+}
+
+html.light .bloodmagic-subtabs-bar button:hover {
+  color: #0f172a !important;
+}
+
+html.light .bloodmagic-subtabs-bar button.text-white {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
+
+html.light .bloodmagic-subtabs-bar button.text-white svg {
+  color: #dc2626 !important;
+}
+
+html.light .bloodmagic-subtab-btn.bg-rose-950\/90 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .bloodmagic-subtab-btn.bg-rose-950\/90 svg {
+  color: #dc2626 !important;
+}
+
+/* Tier Selector Buttons (AltarTab) */
+html.light .bloodmagic-tier-btn {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+html.light .bloodmagic-tier-btn:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html.light .bloodmagic-tier-btn.bg-rose-950\/80 {
+  background-color: #ffffff !important;
+  border-color: #dc2626 !important;
+  color: #991b1b !important;
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.12), inset 0 0 0 1px #dc2626 !important;
+  font-weight: 600 !important;
+}
+
+/* Crystal Filters Tabs (RitualsTab) */
+html.light .bloodmagic-crystal-tab {
+  color: #64748b !important;
+}
+
+html.light .bloodmagic-crystal-tab:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html.light .bloodmagic-crystal-tab.bg-rose-950\/60 {
+  background-color: #fef2f2 !important;
+  color: #991b1b !important;
+  font-weight: 600 !important;
+}
+
+html.light .bloodmagic-crystal-tab.bg-rose-950\/60 span {
+  color: #991b1b !important;
+}
+
+html.light .bloodmagic-crystal-pill {
+  background-color: #fef2f2 !important;
+  border-bottom-color: #dc2626 !important;
+  box-shadow: inset 0 1px 2px rgba(220, 38, 38, 0.08) !important;
+}
+
+/* Search bar divider */
+html.light .bloodmagic-search-divider {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light .bloodmagic-search-divider:hover {
+  border-color: #cbd5e1 !important;
+}
+
+html.light .bloodmagic-search-divider:focus-within {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 1px #dc2626 !important;
+}
+
+html.light .bloodmagic-search-divider input {
+  color: #0f172a !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+html.light .bloodmagic-search-divider input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* 3D Structure Viewer Container (ThreeVoxelViewer) */
+.bm-viewer-container {
+  background-color: #09090b;
+  border-color: #27272a;
+}
+
+html.light .bm-viewer-container {
+  background-color: #f8fafc !important;
+  background-image: none !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Floating 3D Controls in Viewer */
+.bm-floating-controls {
+  background-color: rgba(9, 9, 11, 0.85);
+  border-color: #27272a;
+}
+
+html.light .bm-floating-controls {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+.bm-control-btn {
+  color: #a1a1aa;
+}
+
+html.light .bm-control-btn {
+  color: #475569 !important;
+}
+
+html.light .bm-control-btn:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html.light .bm-control-btn.active {
+  background-color: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #dc2626 !important;
+}
+
+/* Mouse Control Hint in 3D Viewer */
+.bm-mouse-hint {
+  background-color: rgba(9, 9, 11, 0.85);
+  border-color: #27272a;
+}
+
+html.light .bm-mouse-hint {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+html.light .bm-mouse-hint svg rect.stroke-zinc-500,
+html.light .bm-mouse-hint svg line.stroke-zinc-600 {
+  stroke: #94a3b8 !important;
+}
+
+html.light .bm-mouse-hint svg rect.fill-zinc-600 {
+  fill: #cbd5e1 !important;
+}
+
+/* Block Count Badge */
+.bm-block-count {
+  background-color: rgba(9, 9, 11, 0.85);
+  border-color: #27272a;
+}
+
+html.light .bm-block-count {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: #cbd5e1 !important;
+  color: #64748b !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+html.light .bm-block-count span {
+  color: #0f172a !important;
+}
+
+/* 3D Viewer Hover Tooltip */
+html.light .bm-viewer-tooltip {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1) !important;
+}
+
+html.light .bm-viewer-tooltip span {
+  color: #334155 !important;
+}
+
+/* Blood Magic Cards & Headers */
+html.light .bloodmagic-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+html.light .bloodmagic-card-header {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .bloodmagic-card-header span {
+  color: #475569 !important;
+}
+
+/* Stat & Material Badges */
+html.light .bloodmagic-stat-badge {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light .bloodmagic-stat-badge span {
+  color: #1e293b !important;
+}
+
+html.light .bloodmagic-stat-badge strong {
+  color: #0f172a !important;
+}
+
+html.light .bloodmagic-material-badge {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+html.light .bloodmagic-material-badge span {
+  color: #475569 !important;
+}
+
+html.light .bloodmagic-purpose-box {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+/* Ritual list buttons in left sidebar */
+html.light .bloodmagic-ritual-btn {
+  color: #334155 !important;
+}
+
+html.light .bloodmagic-ritual-btn:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html.light .bloodmagic-ritual-btn.active {
+  background-color: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #991b1b !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light .bloodmagic-ritual-btn.active span {
+  color: #991b1b !important;
+}
+
+html.light .bloodmagic-ritual-btn .bloodmagic-rune-badge {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+html.light .bloodmagic-ritual-btn.active .bloodmagic-rune-badge {
+  background-color: #ffffff !important;
+  border-color: #fca5a5 !important;
+  color: #991b1b !important;
+}
+
+/* Sidebar ritual list item & general borders */
+html.light .bg-rose-950\/80 {
+  background-color: #fee2e2 !important;
+}
+
+html.light button.bg-rose-950\/80 {
+  background-color: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #991b1b !important;
+}
+
+html.light .bg-rose-950\/20 {
+  background-color: #fff1f2 !important;
+}
+
+html.light .bg-rose-950\/30,
+html.light .bg-rose-950\/40 {
+  background-color: #ffe4e6 !important;
+}
+
+html.light .bg-rose-950\/70 {
+  background-color: #fee2e2 !important;
+}
+
+html.light .border-rose-950\/40,
+html.light .border-rose-950\/60,
+html.light .border-rose-900\/40 {
+  border-color: #fecdd3 !important;
+}
+
+html.light .border-rose-800\/60,
+html.light .border-rose-500\/60,
+html.light .border-rose-500\/50,
+html.light .border-rose-500\/40,
+html.light .border-rose-500\/30 {
+  border-color: #fca5a5 !important;
+}
+
+html.light .border-rose-500 {
+  border-color: #dc2626 !important;
+}
+
+/* Text and accent numbers */
+html.light .text-rose-400,
+html.light .text-rose-300 {
+  color: #dc2626 !important;
+}
+
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #0284c7 !important;
+}
+
+/* Ritual rune tags */
+html.light .bg-red-950\/60 {
+  background-color: #fee2e2 !important;
+}
+html.light .text-red-200 {
+  color: #991b1b !important;
+}
+html.light .border-red-800\/70,
+html.light .border-red-800\/60 {
+  border-color: #fca5a5 !important;
+}
+
+html.light .bg-blue-950\/60 {
+  background-color: #eff6ff !important;
+}
+html.light .text-blue-300 {
+  color: #1d4ed8 !important;
+}
+html.light .border-blue-800\/60 {
+  border-color: #bfdbfe !important;
+}
+
+html.light .bg-orange-950\/60 {
+  background-color: #fff7ed !important;
+}
+html.light .text-orange-300 {
+  color: #c2410c !important;
+}
+html.light .border-orange-800\/60 {
+  border-color: #fed7aa !important;
+}
+
+html.light .bg-emerald-950\/60 {
+  background-color: #f0fdf4 !important;
+}
+html.light .text-emerald-300 {
+  color: #15803d !important;
+}
+html.light .border-emerald-800\/60 {
+  border-color: #bbf7d0 !important;
+}
+
+html.light .bg-sky-950\/60 {
+  background-color: #f0f9ff !important;
+}
+html.light .text-sky-200,
+html.light .text-sky-300 {
+  color: #0369a1 !important;
+}
+html.light .border-sky-800\/60 {
+  border-color: #bae6fd !important;
+}
+
+html.light .bg-purple-950\/60 {
+  background-color: #faf5ff !important;
+}
+html.light .text-purple-300 {
+  color: #7e22ce !important;
+}
+html.light .border-purple-800\/60 {
+  border-color: #e9d5ff !important;
+}
+
+html.light .bg-amber-950\/60 {
+  background-color: #fffbeb !important;
+}
+html.light .text-amber-200 {
+  color: #b45309 !important;
+}
+html.light .border-amber-800\/60 {
+  border-color: #fde68a !important;
+}
 
 

@@ -28,12 +28,31 @@ const MOD_NAME_MAP: Record<string, string> = {
   ic2: "Industrial Craft 2",
   IC2: "Industrial Craft 2",
   thaumcraft: "Thaumcraft",
-  minecraft: "Minecraft",
-  ExtraBees: "Extra Bees",
-  Genetics: "Genetics",
+  Thaumcraft: "Thaumcraft",
+  thaumictinkerer: "Thaumic Tinkerer",
+  ThaumicTinkerer: "Thaumic Tinkerer",
+  taintedmagic: "Tainted Magic",
+  TaintedMagic: "Tainted Magic",
+  forbiddenmagic: "Forbidden Magic",
   ForbiddenMagic: "Forbidden Magic",
+  minecraft: "Minecraft",
+  extrabees: "Forestry",
+  ExtraBees: "Forestry",
+  genetics: "Forestry",
+  Genetics: "Forestry",
+  magicbees: "Forestry",
+  MagicBees: "Forestry",
+  gendustry: "Forestry",
   uniresources: "UniResources",
-  universalsingularities: "Universal Singularities",
+  universalsingularities: "Loli Elements TM",
+  awwayoftime: "Blood Magic",
+  AWWayofTime: "Blood Magic",
+  bloodarsenal: "Blood Arsenal",
+  BloodArsenal: "Blood Arsenal",
+  thermaldynamics: "Thermal Dynamics",
+  ThermalDynamics: "Thermal Dynamics",
+  tconstruct: "TConstruct",
+  TConstruct: "TConstruct",
 };
 
 export function getItemCategory(item: PriceItem): "warps" | "coins" | "services" {
@@ -48,9 +67,9 @@ export function getItemMod(item: PriceItem): string {
   }
 
   if (item.section === "Цены в монетах") {
-    if (!item.key) return "Прочее";
+    if (!item.key || item.key.startsWith("~entry:")) return "Прочее";
     const modId = item.key.split(":")[0];
-    return MOD_NAME_MAP[modId] || modId;
+    return MOD_NAME_MAP[modId] || MOD_NAME_MAP[modId.toLowerCase()] || modId;
   }
 
   return item.section;

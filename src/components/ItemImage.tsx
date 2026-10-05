@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { getItemImageUrl, REMOTE_IMAGE_BASE_URL } from "@/lib/image-url";
+import { getItemImageUrl, REMOTE_IMAGE_BASE_URL, CDN_IMAGE_BASE_URL } from "@/lib/image-url";
 import { Box } from "lucide-react";
 
 interface ItemImageProps {
@@ -26,7 +26,11 @@ export function ItemImage({
 
   let currentSrc = getItemImageUrl({ icon, imageUrl, key: itemKey });
   if (useRemoteFallback && currentSrc.startsWith("/images/")) {
-    currentSrc = currentSrc.replace("/images/", `${REMOTE_IMAGE_BASE_URL}/`);
+    if (currentSrc.startsWith("/images/prices/")) {
+      currentSrc = currentSrc.replace("/images/prices/", `${CDN_IMAGE_BASE_URL}/`);
+    } else {
+      currentSrc = currentSrc.replace("/images/", `${REMOTE_IMAGE_BASE_URL}/`);
+    }
   }
 
   const handleError = () => {

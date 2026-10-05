@@ -1,6 +1,7 @@
 import React from "react";
 import { queryPrices } from "@/lib/prices";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { PricesDashboard } from "@/components/PricesDashboard";
 import { DisclaimerModal } from "@/components/DisclaimerModal";
 import { SearchProvider } from "@/context/SearchContext";
@@ -23,6 +24,8 @@ export default async function HomePage() {
         <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
           <PricesDashboard initialData={initialData} />
         </main>
+
+        <Footer />
 
         {/* First visit disclaimer dialog */}
         <DisclaimerModal />
